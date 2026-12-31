@@ -7,8 +7,8 @@ PX4 SITL ve Gazebo Harmonic ortamında gerçekleştirilen koordinat ve kamera ta
 
 ## Rapor
 
-- [PDF raporu](rapor/IHA_Hibrit_Gudum_MSU_Final_Raporu_Revize.pdf)
-- [Düzenlenebilir Word raporu](rapor/IHA_Hibrit_Gudum_MSU_Final_Raporu_Revize.docx)
+- [PDF raporu](IHA_Hibrit_Gudum_MSU_Final_Raporu_Revize.pdf)
+- [Düzenlenebilir Word raporu](IHA_Hibrit_Gudum_MSU_Final_Raporu_Revize.docx)
 
 Kapak ve kaynakça dâhil **11 sayfalık** raporda dört senaryoya ilişkin kayıtlı sonuçlar, karşılaştırma görselleri ve değerlendirme yer alır.
 
@@ -16,8 +16,8 @@ Kapak ve kaynakça dâhil **11 sayfalık** raporda dört senaryoya ilişkin kay�
 
 | Klasör | İçerik |
 | --- | --- |
-| `rapor/` | Final raporunun PDF ve Word kopyaları |
-| `gorseller/` | Raporda kullanılan dokuz özgün diyagram, ekran görüntüsü ve grafik |
+| Word ve PDF dosyaları | Final raporu |
+| PNG dosyaları | Raporda kullanılan dokuz özgün diyagram, ekran görüntüsü ve grafik |
 
 Bu depo, rapor ve görsel arşividir; çalıştırılabilir simülasyon paketi içermez. Sunulan bulgular kayıtlı simülasyon koşullarıyla sınırlıdır.
 
@@ -25,23 +25,23 @@ Bu depo, rapor ve görsel arşividir; çalıştırılabilir simülasyon paketi i
 
 ### Sistem mimarisi
 
-![Sistem mimarisi](gorseller/fig_arch_system.png)
+![Sistem mimarisi](fig_arch_system.png)
 
 ### Simülasyon görüntüleri
 
-![Duba senaryosu](gorseller/fig_s1_grid.png)
+![Duba senaryosu](fig_s1_grid.png)
 
-![Bina cephesi senaryosu](gorseller/fig_s2_grid.png)
+![Bina cephesi senaryosu](fig_s2_grid.png)
 
-![Hareketli araç senaryosu](gorseller/fig_s3_grid.png)
+![Hareketli araç senaryosu](fig_s3_grid.png)
 
-![İkinci İHA senaryosu](gorseller/fig_s4_grid.png)
+![İkinci İHA senaryosu](fig_s4_grid.png)
 
 ### Kayıtların görselleştirilmesi
 
-![Telemetri paneli](gorseller/fig_telemetry_panel.png)
+![Telemetri paneli](fig_telemetry_panel.png)
 
-![Yörünge görünümü](gorseller/fig_trajectories_overview.png)
+![Yörünge görünümü](fig_trajectories_overview.png)
 
 ## Ders bilgisi
 
@@ -52,3 +52,4 @@ Bu depo, rapor ve görsel arşividir; çalıştırılabilir simülasyon paketi i
 - **Ders sorumlusu:** Dr. Öğr. Üyesi Süleyman Tunçel
 
 Vize çalışması ayrı depoda yer alır: [İHA Arıza Teşhisi](https://github.com/Ahmetezer/IHA-Ariza-Teshisi).
+
