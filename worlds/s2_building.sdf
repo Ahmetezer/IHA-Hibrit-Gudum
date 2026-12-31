@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <world name="s2_building">
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <scene>
+      <grid>false</grid>
+      <ambient>0.48 0.48 0.50 1</ambient>
+      <background>0.68 0.78 0.90 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <light name="sunUTC" type="directional">
+      <pose>0 0 500 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1.1</intensity>
+      <direction>0.15 0.55 -0.82</direction>
+      <diffuse>0.95 0.95 0.92 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>1000 1000</size></plane></geometry></collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>1000 1000</size></plane></geometry>
+          <material><ambient>0.42 0.46 0.42 1</ambient><diffuse>0.46 0.50 0.46 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Uzak Mesafe Bina Hedefi (x=150, y=40 -> ~155 m mesafe) -->
+    <model name="target_building">
+      <static>true</static>
+      <pose>150 40 0 0 0 0</pose>
+      <link name="building_link">
+        <collision name="col">
+          <pose>0 0 10 0 0 0</pose>
+          <geometry><box><size>12 12 20</size></box></geometry>
+        </collision>
+        <visual name="structure">
+          <pose>0 0 10 0 0 0</pose>
+          <geometry><box><size>12 12 20</size></box></geometry>
+          <material><ambient>0.55 0.57 0.60 1</ambient><diffuse>0.62 0.64 0.68 1</diffuse></material>
+        </visual>
+        <visual name="marker_west">
+          <pose>-6.1 0 11 0 0 0</pose>
+          <geometry><box><size>0.2 4.5 4.5</size></box></geometry>
+          <material><ambient>0.0 0.35 1.0 1</ambient><diffuse>0.0 0.45 1.0 1</diffuse><emissive>0.0 0.15 0.35 1</emissive></material>
+        </visual>
+        <visual name="marker_south">
+          <pose>0 -6.1 11 0 0 0</pose>
+          <geometry><box><size>4.5 0.2 4.5</size></box></geometry>
+          <material><ambient>0.0 0.35 1.0 1</ambient><diffuse>0.0 0.45 1.0 1</diffuse><emissive>0.0 0.15 0.35 1</emissive></material>
+        </visual>
+      </link>
+    </model>
+    <model name="observer_cam">
+      <static>true</static>
+      <pose>125 22 14 0 0.25 0.6</pose>
+      <link name="obs_link">
+        <sensor name="observer_camera" type="camera">
+          <always_on>1</always_on><update_rate>15</update_rate><topic>/observer/image</topic>
+          <camera><horizontal_fov>1.45</horizontal_fov><image><width>1280</width><height>720</height></image><clip><near>0.1</near><far>1500</far></clip></camera>
+        </sensor>
+      </link>
+    </model>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model><world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>47.397971057728974</latitude_deg><longitude_deg>8.546163739800146</longitude_deg><elevation>488</elevation>
+    </spherical_coordinates>
+  </world>
+</sdf>

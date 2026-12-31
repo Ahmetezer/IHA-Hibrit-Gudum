@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <world name="s3_car">
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <scene>
+      <grid>false</grid>
+      <ambient>0.48 0.48 0.50 1</ambient>
+      <background>0.68 0.78 0.90 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <light name="sunUTC" type="directional">
+      <pose>0 0 500 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1.1</intensity>
+      <direction>0.15 0.55 -0.82</direction>
+      <diffuse>0.95 0.95 0.92 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>1400 1400</size></plane></geometry></collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>1400 1400</size></plane></geometry>
+          <material><ambient>0.42 0.46 0.42 1</ambient><diffuse>0.46 0.50 0.46 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Otoyol Seridi (x=160 m) -->
+    <model name="highway_strip">
+      <static>true</static>
+      <pose>160 0 0.01 0 0 0</pose>
+      <link name="road_link">
+        <visual name="asphalt">
+          <geometry><box><size>11 800 0.02</size></box></geometry>
+          <material><ambient>0.18 0.18 0.20 1</ambient><diffuse>0.20 0.20 0.22 1</diffuse></material>
+        </visual>
+        <visual name="center_line">
+          <pose>0 0 0.015 0 0 0</pose>
+          <geometry><box><size>0.3 800 0.01</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- 100 km/h (27.78 m/s) Hareketli Sari Arac -->
+    <model name="target_car">
+      <static>true</static>
+      <pose>160 -280 0 0 0 1.570796</pose>
+      <link name="car_link">
+        <visual name="chassis">
+          <pose>0 0 0.8 0 0 0</pose>
+          <geometry><box><size>4.8 2.2 0.95</size></box></geometry>
+          <material><ambient>0.95 0.80 0.0 1</ambient><diffuse>1.0 0.85 0.0 1</diffuse><emissive>0.25 0.20 0.0 1</emissive></material>
+        </visual>
+        <visual name="cabin">
+          <pose>-0.2 0 1.55 0 0 0</pose>
+          <geometry><box><size>2.5 1.9 0.8</size></box></geometry>
+          <material><ambient>0.95 0.82 0.0 1</ambient><diffuse>1.0 0.88 0.05 1</diffuse><emissive>0.22 0.18 0.0 1</emissive></material>
+        </visual>
+        <visual name="w_fl"><pose>1.5 1.1 0.4 1.5708 0 0</pose><geometry><cylinder><radius>0.4</radius><length>0.3</length></cylinder></geometry><material><ambient>0.1 0.1 0.1 1</ambient></material></visual>
+        <visual name="w_fr"><pose>1.5 -1.1 0.4 1.5708 0 0</pose><geometry><cylinder><radius>0.4</radius><length>0.3</length></cylinder></geometry><material><ambient>0.1 0.1 0.1 1</ambient></material></visual>
+        <visual name="w_rl"><pose>-1.5 1.1 0.4 1.5708 0 0</pose><geometry><cylinder><radius>0.4</radius><length>0.3</length></cylinder></geometry><material><ambient>0.1 0.1 0.1 1</ambient></material></visual>
+        <visual name="w_rr"><pose>-1.5 -1.1 0.4 1.5708 0 0</pose><geometry><cylinder><radius>0.4</radius><length>0.3</length></cylinder></geometry><material><ambient>0.1 0.1 0.1 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="observer_cam">
+      <static>true</static>
+      <pose>130 -25 14 0 0.25 0.3</pose>
+      <link name="obs_link">
+        <sensor name="observer_camera" type="camera">
+          <always_on>1</always_on><update_rate>15</update_rate><topic>/observer/image</topic>
+          <camera><horizontal_fov>1.45</horizontal_fov><image><width>1280</width><height>720</height></image><clip><near>0.1</near><far>1500</far></clip></camera>
+        </sensor>
+      </link>
+    </model>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model><world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>47.397971057728974</latitude_deg><longitude_deg>8.546163739800146</longitude_deg><elevation>488</elevation>
+    </spherical_coordinates>
+  </world>
+</sdf>
